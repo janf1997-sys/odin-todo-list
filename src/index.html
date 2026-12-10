@@ -7,6 +7,30 @@
   </head>
   <body>
     <div id="content"></div>
+    <dialog id="todo-dialog">
+      <form id="todo-form">
+        <label for="project-select" class="todo-label">Project</label>
+        <select id="project-select" name="projectId"></select>
+        <label for="title" class="todo-label">Title</label>
+        <input id="title" name="title" type="text" required />
+        <label for="description" class="todo-label">Description</label>
+        <input id="description" name="description" type="text" required />
+        <label for="due-date" class="todo-label">Due Date</label>
+        <input id="due-date" name="dueDate" type="date" />
+        <label for="priority" class="todo-label">Priority</label>
+        <select id="priority" name="priority">
+          <option value="low">Low</option>
+          <option value="medium" selected>Medium</option>
+          <option value="high">High</option>
+        </select>
+        <label for="notes" class="todo-label">Notes</label>
+        <textarea id="notes" name="notes"></textarea>
+        <div class="form-actions">
+          <button type="button" id="cancel-todo-btn">Cancel</button>
+          <button type="submit">Add To-Do</button>
+        </div>
+      </form>
+    </dialog>
     <script type="module" src="./index.js"></script>
   </body>
 </html>
