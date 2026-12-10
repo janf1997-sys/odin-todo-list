@@ -1,9 +1,14 @@
 import { saveState, loadState } from './storage.js';
+import { ToDo } from './todo.js';
 
 const savedState = loadState();
 
-let projects = saveState?.projects || createProject('Default');
+let projects = savedState?.projects || [createProject('Default')];
 let activeProjectId = savedState?.activeProjectId || projects[0].id;
+
+if (!savedState) {
+  persist();
+}
 
 function persist() {
   saveState({ projects, activeProjectId });
@@ -53,4 +58,21 @@ export function renameProject(id, newName) {
 
   project.name = newName.trim();
   persist();
+}
+
+export function addTodoToProject(data) {
+  const targetProject = projects.find(project => project.id === data.projectId);
+  if (!targetProject) return null;
+
+  const newTodo = new ToDo(
+    data.title,
+    data.description,
+    data.dueDate,
+    data.priority,
+    data.notes,
+  );
+  targetProject.todos.push(newTodo);
+  persist();
+
+  return newTodo;
 }
