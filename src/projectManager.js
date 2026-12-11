@@ -115,3 +115,14 @@ export function deleteTodo(projectId, todoId) {
 
   persist();
 }
+
+export function toggleTodoComplete(projectId, todoId) {
+  const project = projects.find(p => p.id === projectId);
+  if (!project) return;
+
+  const todo = project.todos.find(t => t.id === todoId);
+  if (!todo) return;
+
+  todo.isComplete = !todo.isComplete;
+  persist();
+}
