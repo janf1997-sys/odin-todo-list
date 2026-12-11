@@ -124,6 +124,8 @@ function renderProjectDetails() {
   header.classList.add('project-card-header');
 
   const title = document.createElement('h2');
+  title.classList.add('project-card-title');
+  title.title = 'Double-click to rename project';
   title.textContent = activeProject.name;
   header.appendChild(title);
 
