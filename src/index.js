@@ -57,6 +57,26 @@ function handleProjectSubmit(e) {
   renderApp();
 }
 
+function handleProjectListClick(e) {
+  const listItem = e.target.closest('li[data-id]');
+  if (!listItem) return;
+
+  const projectId = listItem.dataset.id;
+
+  const deleteBtn = e.target.closest('.project-delete-btn');
+  if (deleteBtn) {
+    deleteProject(projectId);
+    renderApp();
+    return;
+  }
+
+  const selectBtn = e.target.closest('.project-select-btn');
+  if (selectBtn) {
+    setActiveProject(projectId);
+    renderApp();
+  }
+}
+
 todoForm.addEventListener('submit', handleTodoSubmit);
 todoDialog.addEventListener('close', closeTodoModal);
 cancelTodoBtn.addEventListener('click', closeTodoModal);
@@ -65,5 +85,6 @@ projectForm.addEventListener('submit', handleProjectSubmit);
 projectDialog.addEventListener('close', closeProjectModal);
 cancelProjectBtn.addEventListener('click', closeProjectModal);
 newProjectBtn.addEventListener('click', openProjectModal);
+projectList.addEventListener('click', handleProjectListClick);
 
 renderApp();
