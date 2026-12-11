@@ -35,6 +35,7 @@ export function addProject(name) {
 }
 
 export function deleteProject(id) {
+  if (projects.length <= 1) return;
   projects = projects.filter(project => project.id !== id);
 
   if (activeProjectId === id) {
