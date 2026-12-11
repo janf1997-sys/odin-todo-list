@@ -41,24 +41,57 @@ function renderProjectList() {
   projectList.replaceChildren();
 
   projects.forEach(project => {
+    const isActive = project.id === activeProject?.id;
+
     const listElement = document.createElement('li');
     listElement.dataset.id = project.id;
+    if (isActive) {
+      listElement.classList.add('active-project');
+    }
+
+    const projectRow = document.createElement('div');
+    projectRow.classList.add('project-row');
+
     const projectBtn = document.createElement('button');
     projectBtn.type = 'button';
     projectBtn.classList.add('project-select-btn');
     projectBtn.textContent = project.name;
 
-    listElement.appendChild(projectBtn);
+    projectRow.appendChild(projectBtn);
 
-    const deleteBtn = document.createElement('button');
-    deleteBtn.type = 'button';
-    deleteBtn.classList.add('project-delete-btn');
-    deleteBtn.textContent = 'X';
+    if (projects.length > 1) {
+      const deleteBtn = document.createElement('button');
+      deleteBtn.type = 'button';
+      deleteBtn.classList.add('project-delete-btn');
+      deleteBtn.textContent = 'X';
+      projectRow.appendChild(deleteBtn);
+    }
 
-    listElement.appendChild(deleteBtn);
+    listElement.appendChild(projectRow);
 
-    if (project.id === activeProject?.id) {
-      listElement.classList.add('active-project');
+    if (isActive && project.todos.length > 0) {
+      const subTodoList = document.createElement('ul');
+      subTodoList.classList.add('sidebar-todo-list');
+
+      project.todos.forEach(todo => {
+        const todoItem = document.createElement('li');
+        todoItem.classList.add('sidebar-todo-item');
+
+        if (todo.isComplete) {
+          todoItem.classList.add('completed');
+        }
+
+        const todoBtn = document.createElement('button');
+        todoBtn.type = 'button';
+        todoBtn.classList.add('sidebar-todo-btn');
+        todoBtn.dataset.todoId = todo.id;
+        todoBtn.textContent = todo.title;
+
+        todoItem.appendChild(todoBtn);
+        subTodoList.appendChild(todoItem);
+      });
+
+      listElement.appendChild(subTodoList);
     }
 
     projectList.appendChild(listElement);
