@@ -72,7 +72,7 @@ export function addTodoToProject(data) {
     data.notes,
   );
   targetProject.todos.push(newTodo);
-  persist();
+  setActiveProject(targetProject.id);
 
   return newTodo;
 }
