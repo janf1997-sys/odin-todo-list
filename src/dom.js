@@ -7,6 +7,8 @@ import {
   cycleTodoPriority,
 } from './projectManager.js';
 
+import { format, parseISO, differenceInCalendarDays, isValid } from 'date-fns';
+
 export function renderProjectSelect() {
   const projectSelect = document.querySelector('#project-select');
   const projects = getProjects();
@@ -160,8 +162,11 @@ function renderProjectDetails() {
     metaRight.classList.add('todo-row-meta');
 
     const dueDateSpan = document.createElement('span');
-    dueDateSpan.classList.add('todo-due-date');
-    dueDateSpan.textContent = todo.dueDate || 'No due date';
+    dueDateSpan.classList.add(
+      'todo-due-date',
+      getDueDateStatusClass(todo.dueDate, todo.isComplete),
+    );
+    dueDateSpan.textContent = formatDueDate(todo.dueDate);
 
     const checkbox = document.createElement('input');
     checkbox.type = 'checkbox';
@@ -218,7 +223,8 @@ function createTodoDetailCard(todo, priorityClass) {
   const dateLabel = document.createElement('strong');
   dateLabel.textContent = 'Due Date';
   const dateText = document.createElement('p');
-  dateText.textContent = todo.dueDate || 'No due date';
+  dateText.classList.add(getDueDateStatusClass(todo.dueDate, todo.isComplete));
+  dateText.textContent = formatDueDate(todo.dueDate);
   dateBlock.append(dateLabel, dateText);
 
   midRow.append(descBlock, dateBlock);
@@ -267,4 +273,27 @@ export function closeProjectModal() {
   const projectForm = document.querySelector('#project-form');
   projectForm.reset();
   projectDialog.close();
+}
+
+function formatDueDate(dateString) {
+  if (!dateString) return 'No due date';
+
+  const parsedDate = parseISO(dateString);
+  if (!isValid(parsedDate)) return dateString;
+
+  return format(parsedDate, 'dd.MM.yyyy');
+}
+
+function getDueDateStatusClass(dateString, isComplete) {
+  if (!dateString || isComplete) return 'due-none';
+
+  const parsedDate = parseISO(dateString);
+  if (!isValid(parsedDate)) return 'due-none';
+
+  const daysLeft = differenceInCalendarDays(parsedDate, new Date());
+
+  if (daysLeft < 0) return 'due-overdue';
+  if (daysLeft === 0) return 'due-today';
+  if (daysLeft <= 3) return 'due-soon';
+  return 'due-normal';
 }
