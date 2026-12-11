@@ -6,7 +6,20 @@
     <title>Webpack Project</title>
   </head>
   <body>
-    <div id="content"></div>
+    <div id="app-shell">
+      <header class="app-header">
+        <h1>To-Do List</h1>
+        <button type="button" id="new-todo-btn">+ New To-Do</button>
+      </header>
+      <aside class="app-sidebar">
+        <div class="sidebar-header">
+          <h2>Projects</h2>
+          <button type="button" id="new-project-btn">+</button>
+        </div>
+        <ul id="project-list"></ul>
+      </aside>
+      <main id="project-detail"></main>
+    </div>
     <dialog id="todo-dialog">
       <form id="todo-form">
         <label for="project-select" class="todo-label">Project</label>
@@ -28,6 +41,16 @@
         <div class="form-actions">
           <button type="button" id="cancel-todo-btn">Cancel</button>
           <button type="submit">Add To-Do</button>
+        </div>
+      </form>
+    </dialog>
+    <dialog id="project-dialog">
+      <form id="project-form">
+        <label for="project-name">Project Name</label>
+        <input id="project-name" name="name" type="text" required />
+        <div class="form-actions">
+          <button type="button" id="cancel-project-btn">Cancel</button>
+          <button type="submit">Create Project</button>
         </div>
       </form>
     </dialog>
