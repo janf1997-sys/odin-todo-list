@@ -1,4 +1,11 @@
-import { getActiveProject, getProjects } from './projectManager.js';
+import {
+  getActiveProject,
+  getProjects,
+  deleteTodo,
+  getExpandedTodoId,
+  toggleTodoDetails,
+  cycleTodoPriority,
+} from './projectManager.js';
 
 export function renderProjectSelect() {
   const projectSelect = document.querySelector('#project-select');
@@ -98,8 +105,156 @@ function renderProjectList() {
   });
 }
 
+function renderProjectDetails() {
+  const detailContainer = document.querySelector('#project-detail');
+  const activeProject = getActiveProject();
+  const expandedTodoId = getExpandedTodoId();
+
+  detailContainer.replaceChildren();
+
+  if (!activeProject) return;
+
+  const projectCard = document.createElement('section');
+  projectCard.classList.add('project-card');
+  projectCard.dataset.projectId = activeProject.id;
+
+  const header = document.createElement('header');
+  header.classList.add('project-card-header');
+
+  const title = document.createElement('h2');
+  title.textContent = activeProject.name;
+  header.appendChild(title);
+
+  projectCard.appendChild(header);
+
+  if (activeProject.todos.length === 0) {
+    const emptyMsg = document.createElement('p');
+    emptyMsg.classList.add('empty-state');
+    emptyMsg.textContent = 'No tasks in this project yet.';
+    projectCard.appendChild(emptyMsg);
+    detailContainer.appendChild(projectCard);
+    return;
+  }
+
+  const todoList = document.createElement('ul');
+  todoList.classList.add('todo-list');
+
+  activeProject.todos.forEach(todo => {
+    const isExpanded = todo.id === expandedTodoId;
+    const priorityClass = `priority-${(todo.priority || 'medium').toLowerCase()}`;
+
+    const todoItem = document.createElement('li');
+    todoItem.classList.add('todo-item');
+    todoItem.dataset.todoId = todo.id;
+    if (todo.isComplete) todoItem.classList.add('completed');
+
+    const summaryRow = document.createElement('div');
+    summaryRow.classList.add('todo-summary-row');
+
+    const titleBtn = document.createElement('button');
+    titleBtn.type = 'button';
+    titleBtn.classList.add('todo-title-btn', priorityClass);
+    titleBtn.textContent = todo.title;
+
+    const metaRight = document.createElement('div');
+    metaRight.classList.add('todo-row-meta');
+
+    const dueDateSpan = document.createElement('span');
+    dueDateSpan.classList.add('todo-due-date');
+    dueDateSpan.textContent = todo.dueDate || 'No due date';
+
+    const checkbox = document.createElement('input');
+    checkbox.type = 'checkbox';
+    checkbox.classList.add('todo-complete-checkbox');
+    checkbox.checked = Boolean(todo.isComplete);
+
+    metaRight.append(dueDateSpan, checkbox);
+    summaryRow.append(titleBtn, metaRight);
+    todoItem.append(summaryRow);
+
+    if (isExpanded) {
+      const detailCard = createTodoDetailCard(todo, priorityClass);
+      todoItem.append(detailCard);
+    }
+
+    todoList.append(todoItem);
+  });
+
+  projectCard.append(todoList);
+  detailContainer.append(projectCard);
+}
+
+function createTodoDetailCard(todo, priorityClass) {
+  const card = document.createElement('div');
+  card.classList.add('todo-detail-card');
+
+  const topBar = document.createElement('div');
+  topBar.classList.add('detail-top-bar');
+
+  const detailTitle = document.createElement('h3');
+  detailTitle.textContent = todo.title;
+
+  const prioBtn = document.createElement('button');
+  prioBtn.type = 'button';
+  prioBtn.classList.add('detail-prio-btn', priorityClass);
+  prioBtn.title = 'Click to cycle priority';
+  prioBtn.textContent = (todo.priority || 'medium').toUpperCase();
+
+  topBar.append(detailTitle, prioBtn);
+
+  const midRow = document.createElement('div');
+  midRow.classList.add('detail-mid-row');
+
+  const descBlock = document.createElement('div');
+  descBlock.classList.add('detail-description');
+  const descLabel = document.createElement('strong');
+  descLabel.textContent = 'Description';
+  const descText = document.createElement('p');
+  descText.textContent = todo.description || 'No description provided.';
+  descBlock.append(descLabel, descText);
+
+  const dateBlock = document.createElement('div');
+  dateBlock.classList.add('detail-duedate');
+  const dateLabel = document.createElement('strong');
+  dateLabel.textContent = 'Due Date';
+  const dateText = document.createElement('p');
+  dateText.textContent = todo.dueDate || 'No due date';
+  dateBlock.append(dateLabel, dateText);
+
+  midRow.append(descBlock, dateBlock);
+
+  const notesBlock = document.createElement('div');
+  notesBlock.classList.add('detail-notes');
+  const notesLabel = document.createElement('strong');
+  notesLabel.textContent = 'Notes';
+  const notesText = document.createElement('p');
+  notesText.textContent = todo.notes || 'No notes.';
+  notesBlock.append(notesLabel, notesText);
+
+  const actionsBar = document.createElement('div');
+  actionsBar.classList.add('detail-actions');
+
+  const completeBtn = document.createElement('button');
+  completeBtn.type = 'button';
+  completeBtn.classList.add('detail-complete-btn');
+  completeBtn.textContent = todo.isComplete
+    ? 'Mark incomplete'
+    : 'Complete Task';
+
+  const deleteBtn = document.createElement('button');
+  deleteBtn.type = 'button';
+  deleteBtn.classList.add('detail-delete-btn');
+  deleteBtn.textContent = 'Delete Task';
+
+  actionsBar.append(completeBtn, deleteBtn);
+
+  card.append(topBar, midRow, notesBlock, actionsBar);
+  return card;
+}
+
 export function renderApp() {
   renderProjectList();
+  renderProjectDetails();
 }
 
 export function openProjectModal() {
