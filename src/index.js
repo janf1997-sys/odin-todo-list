@@ -8,6 +8,10 @@ import {
   renameProject,
   deleteProject,
   addTodoToProject,
+  toggleTodoDetails,
+  cycleTodoPriority,
+  deleteTodo,
+  toggleTodoComplete,
 } from './projectManager.js';
 
 import {
@@ -77,6 +81,41 @@ function handleProjectListClick(e) {
   }
 }
 
+function handleProjectDetailClick(e) {
+  const projectCard = e.target.closest('.project-card[data-project-id]');
+  const todoItem = e.target.closest('.todo-item[data-todo-id]');
+  if (!projectCard || !todoItem) return;
+
+  const { projectId } = projectCard.dataset;
+  const { todoId } = todoItem.dataset;
+
+  if (e.target.closest('.todo-title-btn')) {
+    toggleTodoDetails(todoId);
+    renderApp();
+    return;
+  }
+
+  if (
+    e.target.closest('.todo-complete-checkbox') ||
+    e.target.closest('.detail-complete-btn')
+  ) {
+    toggleTodoComplete(projectId, todoId);
+    renderApp();
+    return;
+  }
+
+  if (e.target.closest('.detail-prio-btn')) {
+    cycleTodoPriority(projectId, todoId);
+    renderApp();
+    return;
+  }
+
+  if (e.target.closest('.detail-delete-btn')) {
+    deleteTodo(projectId, todoId);
+    renderApp();
+  }
+}
+
 todoForm.addEventListener('submit', handleTodoSubmit);
 todoDialog.addEventListener('close', closeTodoModal);
 cancelTodoBtn.addEventListener('click', closeTodoModal);
@@ -86,5 +125,6 @@ projectDialog.addEventListener('close', closeProjectModal);
 cancelProjectBtn.addEventListener('click', closeProjectModal);
 newProjectBtn.addEventListener('click', openProjectModal);
 projectList.addEventListener('click', handleProjectListClick);
+projectDetail.addEventListener('click', handleProjectDetailClick);
 
 renderApp();
