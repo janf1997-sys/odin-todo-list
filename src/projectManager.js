@@ -77,3 +77,41 @@ export function addTodoToProject(data) {
 
   return newTodo;
 }
+
+let expandedTodoId = null;
+
+export function getExpandedTodoId() {
+  return expandedTodoId;
+}
+
+export function toggleTodoDetails(todoId) {
+  expandedTodoId = expandedTodoId === todoId ? null : todoId;
+}
+
+export function cycleTodoPriority(projectId, todoId) {
+  const project = projects.find(p => p.id === projectId);
+  if (!project) return;
+
+  const todo = project.todos.find(t => t.id === todoId);
+  if (!todo) return;
+
+  const order = ['low', 'medium', 'high'];
+  const currentIndex = order.indexOf(todo.priority?.toLowerCase());
+  const nextIndex = (currentIndex + 1) % order.length;
+  todo.priority = order[nextIndex];
+
+  persist();
+}
+
+export function deleteTodo(projectId, todoId) {
+  const project = projects.find(p => p.id === projectId);
+  if (!project) return;
+
+  project.todos = project.todos.filter(t => t.id !== todoId);
+
+  if (expandedTodoId === todoId) {
+    expandedTodoId = null;
+  }
+
+  persist();
+}
