@@ -113,3 +113,36 @@
   justify-content: flex-end;
   gap: 0.5rem;
 }
+
+.todo-due-date {
+  font-size: 0.85rem;
+  font-weight: 500;
+  padding: 0.2rem 0.5rem;
+  border-radius: 6px;
+}
+
+.due-overdue {
+  color: #b91c1c;
+  background-color: #fee2e2;
+  font-weight: 700;
+}
+
+.due-today {
+  color: #c2410c;
+  background-color: #ffedd5;
+  font-weight: 700;
+}
+
+.due-soon {
+  color: #a16207;
+  background-color: #fef9c3;
+}
+
+.due-normal {
+  color: #475569;
+  background-color: #f1f5f9;
+}
+
+.due-none {
+  color: #94a3b8;
+}
