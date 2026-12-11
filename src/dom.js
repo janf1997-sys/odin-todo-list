@@ -43,7 +43,19 @@ function renderProjectList() {
   projects.forEach(project => {
     const listElement = document.createElement('li');
     listElement.dataset.id = project.id;
-    listElement.textContent = project.name;
+    const projectBtn = document.createElement('button');
+    projectBtn.type = 'button';
+    projectBtn.classList.add('project-select-btn');
+    projectBtn.textContent = project.name;
+
+    listElement.appendChild(projectBtn);
+
+    const deleteBtn = document.createElement('button');
+    deleteBtn.type = 'button';
+    deleteBtn.classList.add('project-delete-btn');
+    deleteBtn.textContent = 'X';
+
+    listElement.appendChild(deleteBtn);
 
     if (project.id === activeProject?.id) {
       listElement.classList.add('active-project');
