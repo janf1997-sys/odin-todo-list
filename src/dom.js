@@ -16,7 +16,7 @@ export function renderProjectSelect() {
 
   projectSelect.replaceChildren();
 
-  projects.forEach(project => {
+  projects.forEach((project) => {
     const option = document.createElement('option');
     option.value = project.id;
     option.textContent = project.name;
@@ -49,7 +49,7 @@ function renderProjectList() {
 
   projectList.replaceChildren();
 
-  projects.forEach(project => {
+  projects.forEach((project) => {
     const isActive = project.id === activeProject?.id;
 
     const listElement = document.createElement('li');
@@ -82,7 +82,7 @@ function renderProjectList() {
       const subTodoList = document.createElement('ul');
       subTodoList.classList.add('sidebar-todo-list');
 
-      project.todos.forEach(todo => {
+      project.todos.forEach((todo) => {
         const todoItem = document.createElement('li');
         todoItem.classList.add('sidebar-todo-item');
 
@@ -105,6 +105,60 @@ function renderProjectList() {
 
     projectList.appendChild(listElement);
   });
+}
+
+function createTodoItem(todo, expandedTodoId, showQuickDelete = false) {
+  const isExpanded = todo.id === expandedTodoId;
+  const priorityClass = `priority-${(todo.priority || 'medium').toLowerCase()}`;
+
+  const todoItem = document.createElement('li');
+  todoItem.classList.add('todo-item');
+  todoItem.dataset.todoId = todo.id;
+  if (todo.isComplete) todoItem.classList.add('completed');
+
+  const summaryRow = document.createElement('div');
+  summaryRow.classList.add('todo-summary-row');
+
+  const titleBtn = document.createElement('button');
+  titleBtn.type = 'button';
+  titleBtn.classList.add('todo-title-btn', priorityClass);
+  titleBtn.textContent = todo.title;
+
+  const metaRight = document.createElement('div');
+  metaRight.classList.add('todo-row-meta');
+
+  const dueDateSpan = document.createElement('span');
+  dueDateSpan.classList.add(
+    'todo-due-date',
+    getDueDateStatusClass(todo.dueDate, todo.isComplete)
+  );
+  dueDateSpan.textContent = formatDueDate(todo.dueDate);
+
+  const checkbox = document.createElement('input');
+  checkbox.type = 'checkbox';
+  checkbox.classList.add('todo-complete-checkbox');
+  checkbox.checked = Boolean(todo.isComplete);
+
+  metaRight.append(dueDateSpan, checkbox);
+
+  if (showQuickDelete) {
+    const deleteBtn = document.createElement('button');
+    deleteBtn.type = 'button';
+    deleteBtn.classList.add('detail-delete-btn', 'todo-quick-delete-btn');
+    deleteBtn.title = 'Delete completed task';
+    deleteBtn.textContent = 'X';
+    metaRight.append(deleteBtn);
+  }
+
+  summaryRow.append(titleBtn, metaRight);
+  todoItem.append(summaryRow);
+
+  if (isExpanded) {
+    const detailCard = createTodoDetailCard(todo, priorityClass);
+    todoItem.append(detailCard);
+  }
+
+  return todoItem;
 }
 
 function renderProjectDetails() {
@@ -131,63 +185,48 @@ function renderProjectDetails() {
 
   projectCard.appendChild(header);
 
-  if (activeProject.todos.length === 0) {
+  const openTodos = activeProject.todos.filter((todo) => !todo.isComplete);
+  const completedTodos = activeProject.todos.filter((todo) => todo.isComplete);
+
+  if (openTodos.length === 0) {
     const emptyMsg = document.createElement('p');
     emptyMsg.classList.add('empty-state');
-    emptyMsg.textContent = 'No tasks in this project yet.';
-    projectCard.appendChild(emptyMsg);
-    detailContainer.appendChild(projectCard);
-    return;
+    emptyMsg.textContent =
+      completedTodos.length > 0
+        ? 'All tasks in this project are completed!'
+        : 'No tasks in this project yet.';
+    projectCard.append(emptyMsg);
+  } else {
+    const todoList = document.createElement('ul');
+    todoList.classList.add('todo-list');
+
+    openTodos.forEach((todo) => {
+      todoList.append(createTodoItem(todo, expandedTodoId, false));
+    });
+
+    projectCard.append(todoList);
   }
 
-  const todoList = document.createElement('ul');
-  todoList.classList.add('todo-list');
+  if (completedTodos.length > 0) {
+    const completedSection = document.createElement('details');
+    completedSection.classList.add('completed-todos-section');
+    completedSection.open = true;
 
-  activeProject.todos.forEach(todo => {
-    const isExpanded = todo.id === expandedTodoId;
-    const priorityClass = `priority-${(todo.priority || 'medium').toLowerCase()}`;
+    const summary = document.createElement('summary');
+    summary.classList.add('completed-todos-summary');
+    summary.textContent = `Completed (${completedTodos.length})`;
 
-    const todoItem = document.createElement('li');
-    todoItem.classList.add('todo-item');
-    todoItem.dataset.todoId = todo.id;
-    if (todo.isComplete) todoItem.classList.add('completed');
+    const completedList = document.createElement('ul');
+    completedList.classList.add('todo-list', 'completed-todo-list');
 
-    const summaryRow = document.createElement('div');
-    summaryRow.classList.add('todo-summary-row');
+    completedTodos.forEach((todo) => {
+      completedList.append(createTodoItem(todo, expandedTodoId, true));
+    });
 
-    const titleBtn = document.createElement('button');
-    titleBtn.type = 'button';
-    titleBtn.classList.add('todo-title-btn', priorityClass);
-    titleBtn.textContent = todo.title;
+    completedSection.append(summary, completedList);
+    projectCard.append(completedSection);
+  }
 
-    const metaRight = document.createElement('div');
-    metaRight.classList.add('todo-row-meta');
-
-    const dueDateSpan = document.createElement('span');
-    dueDateSpan.classList.add(
-      'todo-due-date',
-      getDueDateStatusClass(todo.dueDate, todo.isComplete),
-    );
-    dueDateSpan.textContent = formatDueDate(todo.dueDate);
-
-    const checkbox = document.createElement('input');
-    checkbox.type = 'checkbox';
-    checkbox.classList.add('todo-complete-checkbox');
-    checkbox.checked = Boolean(todo.isComplete);
-
-    metaRight.append(dueDateSpan, checkbox);
-    summaryRow.append(titleBtn, metaRight);
-    todoItem.append(summaryRow);
-
-    if (isExpanded) {
-      const detailCard = createTodoDetailCard(todo, priorityClass);
-      todoItem.append(detailCard);
-    }
-
-    todoList.append(todoItem);
-  });
-
-  projectCard.append(todoList);
   detailContainer.append(projectCard);
 }
 
