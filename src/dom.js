@@ -51,6 +51,7 @@ function renderProjectList() {
 
   projects.forEach((project) => {
     const isActive = project.id === activeProject?.id;
+    const openTodos = project.todos.filter((todo) => !todo.isComplete);
 
     const listElement = document.createElement('li');
     listElement.dataset.id = project.id;
@@ -64,9 +65,17 @@ function renderProjectList() {
     const projectBtn = document.createElement('button');
     projectBtn.type = 'button';
     projectBtn.classList.add('project-select-btn');
-    projectBtn.textContent = project.name;
 
-    projectRow.appendChild(projectBtn);
+    const nameSpan = document.createElement('span');
+    nameSpan.classList.add('project-name');
+    nameSpan.textContent = project.name;
+
+    const countSpan = document.createElement('span');
+    countSpan.classList.add('project-todo-count');
+    countSpan.textContent = openTodos.length;
+
+    projectBtn.append(nameSpan, countSpan);
+    projectRow.append(projectBtn);
 
     if (projects.length > 1) {
       const deleteBtn = document.createElement('button');
@@ -82,13 +91,9 @@ function renderProjectList() {
       const subTodoList = document.createElement('ul');
       subTodoList.classList.add('sidebar-todo-list');
 
-      project.todos.forEach((todo) => {
+      openTodos.forEach((todo) => {
         const todoItem = document.createElement('li');
         todoItem.classList.add('sidebar-todo-item');
-
-        if (todo.isComplete) {
-          todoItem.classList.add('completed');
-        }
 
         const todoBtn = document.createElement('button');
         todoBtn.type = 'button';
