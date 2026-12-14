@@ -1,0 +1,77 @@
+<!doctype html><html lang=en><head><meta charset=UTF-8><meta name=viewport content="width=device-width,initial-scale=1.0"><title>Webpack Project</title><link rel=stylesheet href=index.css></head><body>
+    <div id=app-shell>
+      <aside class=app-sidebar>
+        <div class=sidebar-brand>
+          <h1 class=app-title>To-Do List</h1>
+        </div>
+        <div class=sidebar-section-header>
+          <h2 class=sidebar-heading>Projects</h2>
+
+          <button type=button id=new-project-btn class="btn btn-secondary sidebar-add-btn">
+            + New Project
+          </button>
+        </div>
+        <ul id=project-list></ul>
+      </aside>
+      <main id=project-detail></main>
+    </div>
+    <dialog id=todo-dialog class=modal>
+      <form id=todo-form class=modal-form>
+        <h2 class=modal-title>New To-Do</h2>
+        <div class=form-group>
+          <label for=project-select class=todo-label>Project</label>
+          <select id=project-select name=projectId class=form-control></select>
+        </div>
+        <div class=form-group>
+          <label for=title class=todo-label>Title</label>
+          <input id=title name=title type=text required class=form-control>
+        </div>
+        <div class=form-group>
+          <label for=description class=todo-label>Description</label>
+          <input id=description name=description type=text class=form-control>
+        </div>
+        <div class=form-row>
+          <div class=form-group>
+            <label for=due-date class=todo-label>Due Date</label>
+            <input id=due-date name=dueDate type=date class=form-control>
+          </div>
+          <div class=form-group>
+            <label for=priority class=todo-label>Priority</label>
+            <select id=priority name=priority class=form-control>
+              <option value=low>Low</option>
+              <option value=medium selected>Medium</option>
+              <option value=high>High</option>
+            </select>
+          </div>
+        </div>
+        <div class=form-group>
+          <label for=notes class=todo-label>Notes</label>
+          <textarea id=notes name=notes rows=3 class=form-control></textarea>
+        </div>
+        <div class=form-actions>
+          <button type=button id=cancel-todo-btn class="btn btn-secondary">
+            Cancel
+          </button>
+          <button type=submit class="btn btn-primary">Add To-Do</button>
+        </div>
+      </form>
+    </dialog>
+    <dialog id=project-dialog class="modal modal-sm">
+      <form id=project-form class=modal-form>
+        <h2 class=modal-title>New Project</h2>
+        <div class=form-group>
+          <label for=project-name>Project Name</label>
+          <input id=project-name name=name type=text class=form-control placeholder="e.g. Work, Groceries..." required>
+        </div>
+        <div class=form-actions>
+          <button type=button id=cancel-project-btn class="btn btn-secondary">
+            Cancel
+          </button>
+          <button type=submit class="btn btn-primary">Create Project</button>
+        </div>
+      </form>
+    </dialog>
+    <script type=module src=index.mjs></script>
+  
+
+</body></html>
