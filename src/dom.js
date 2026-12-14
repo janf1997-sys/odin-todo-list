@@ -80,7 +80,7 @@ function renderProjectList() {
     if (projects.length > 1) {
       const deleteBtn = document.createElement('button');
       deleteBtn.type = 'button';
-      deleteBtn.classList.add('project-delete-btn');
+      deleteBtn.classList.add('icon-btn', 'btn-danger', 'project-delete-btn');
       deleteBtn.textContent = 'X';
       projectRow.appendChild(deleteBtn);
     }
@@ -186,8 +186,13 @@ function renderProjectDetails() {
   title.classList.add('project-card-title');
   title.title = 'Double-click to rename project';
   title.textContent = activeProject.name;
-  header.appendChild(title);
 
+  const newTodoBtn = document.createElement('button');
+  newTodoBtn.type = 'button';
+  newTodoBtn.classList.add('btn', 'btn-primary', 'new-todo-btn');
+  newTodoBtn.textContent = '+ Add new To-Do';
+
+  header.append(title, newTodoBtn);
   projectCard.appendChild(header);
 
   const openTodos = activeProject.todos.filter((todo) => !todo.isComplete);
@@ -288,14 +293,14 @@ function createTodoDetailCard(todo, priorityClass) {
 
   const completeBtn = document.createElement('button');
   completeBtn.type = 'button';
-  completeBtn.classList.add('detail-complete-btn');
+  completeBtn.classList.add('btn', 'btn-secondary', 'detail-complete-btn');
   completeBtn.textContent = todo.isComplete
     ? 'Mark incomplete'
     : 'Complete Task';
 
   const deleteBtn = document.createElement('button');
   deleteBtn.type = 'button';
-  deleteBtn.classList.add('detail-delete-btn');
+  deleteBtn.classList.add('btn', 'btn-danger', 'detail-delete-btn');
   deleteBtn.textContent = 'Delete Task';
 
   actionsBar.append(completeBtn, deleteBtn);

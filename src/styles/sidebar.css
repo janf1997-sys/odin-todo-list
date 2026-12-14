@@ -1,0 +1,75 @@
+.project-select-btn {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  flex: 1;
+  padding: 0.4rem 0.6rem;
+  text-align: left;
+}
+
+.project-todo-count {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  background-color: var(--bg-hover);
+  padding: 0.1rem 0.45rem;
+  border-radius: 999px;
+}
+
+.active-project .project-todo-count {
+  background-color: var(--accent-primary);
+  color: var(--text-on-accent);
+}
+
+#sidebar-actions {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+}
+
+.sidebar-todo-list {
+  padding-left: 1rem;
+  margin-top: 0.25rem;
+  margin-bottom: 0.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.sidebar-todo-btn {
+  width: 100%;
+  text-align: left;
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  padding: 0.25rem 0.5rem;
+  border-radius: 4px;
+}
+
+.sidebar-todo-btn:hover {
+  background-color: var(--bg-hover);
+  color: var(--text-primary);
+}
+
+#project-list,
+.sidebar-todo-list {
+  list-style: none;
+}
+
+.project-row {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  border-radius: 6px;
+  padding: 0.15rem;
+}
+
+.project-row:hover {
+  background-color: var(--bg-hover);
+}
+
+.active-project > .project-row {
+  background-color: var(--accent-soft);
+  color: var(--accent-primary);
+  font-weight: 600;
+}
