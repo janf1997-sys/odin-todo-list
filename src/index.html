@@ -7,24 +7,20 @@
   </head>
   <body>
     <div id="app-shell">
-      <header class="app-header">
-        <h1>To-Do List</h1>
-      </header>
       <aside class="app-sidebar">
-        <div class="sidebar-header">
-          <h2>Projects</h2>
-          <div id="sidebar-actions">
-            <button
-              type="button"
-              id="new-project-btn"
-              class="btn btn-secondary"
-            >
-              + Add new Project
-            </button>
-            <button type="button" id="new-todo-btn" class="btn btn-primary">
-              + New To-Do
-            </button>
-          </div>
+        <div class="sidebar-brand">
+          <h1 class="app-title">To-Do List</h1>
+        </div>
+        <div class="sidebar-section-header">
+          <h2 class="sidebar-heading">Projects</h2>
+
+          <button
+            type="button"
+            id="new-project-btn"
+            class="btn btn-secondary sidebar-add-btn"
+          >
+            + New Project
+          </button>
         </div>
         <ul id="project-list"></ul>
       </aside>
@@ -58,7 +54,6 @@
             name="description"
             type="text"
             class="form-control"
-            required
           />
         </div>
         <div class="form-row">

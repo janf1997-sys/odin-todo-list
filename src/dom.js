@@ -114,7 +114,8 @@ function renderProjectList() {
 
 function createTodoItem(todo, expandedTodoId, showQuickDelete = false) {
   const isExpanded = todo.id === expandedTodoId;
-  const priorityClass = `priority-${(todo.priority || 'medium').toLowerCase()}`;
+  const priorityLabel = (todo.priority || 'medium').toLowerCase();
+  const priorityClass = `priority-${priorityLabel}`;
 
   const todoItem = document.createElement('li');
   todoItem.classList.add('todo-item');
@@ -124,9 +125,18 @@ function createTodoItem(todo, expandedTodoId, showQuickDelete = false) {
   const summaryRow = document.createElement('div');
   summaryRow.classList.add('todo-summary-row');
 
+  const checkbox = document.createElement('input');
+  checkbox.type = 'checkbox';
+  checkbox.classList.add('todo-complete-checkbox');
+  checkbox.checked = Boolean(todo.isComplete);
+
+  const prioDot = document.createElement('span');
+  prioDot.classList.add('priority-dot', priorityClass);
+  prioDot.title = `Priority: ${priorityLabel}`;
+
   const titleBtn = document.createElement('button');
   titleBtn.type = 'button';
-  titleBtn.classList.add('todo-title-btn', priorityClass);
+  titleBtn.classList.add('todo-title-btn');
   titleBtn.textContent = todo.title;
 
   const metaRight = document.createElement('div');
@@ -139,23 +149,23 @@ function createTodoItem(todo, expandedTodoId, showQuickDelete = false) {
   );
   dueDateSpan.textContent = formatDueDate(todo.dueDate);
 
-  const checkbox = document.createElement('input');
-  checkbox.type = 'checkbox';
-  checkbox.classList.add('todo-complete-checkbox');
-  checkbox.checked = Boolean(todo.isComplete);
-
-  metaRight.append(dueDateSpan, checkbox);
+  metaRight.append(dueDateSpan);
 
   if (showQuickDelete) {
     const deleteBtn = document.createElement('button');
     deleteBtn.type = 'button';
-    deleteBtn.classList.add('detail-delete-btn', 'todo-quick-delete-btn');
+    deleteBtn.classList.add(
+      'icon-btn',
+      'btn-danger',
+      'detail-delete-btn',
+      'todo-quick-delete-btn'
+    );
     deleteBtn.title = 'Delete completed task';
     deleteBtn.textContent = 'X';
     metaRight.append(deleteBtn);
   }
 
-  summaryRow.append(titleBtn, metaRight);
+  summaryRow.append(checkbox, prioDot, titleBtn, metaRight);
   todoItem.append(summaryRow);
 
   if (isExpanded) {
@@ -274,7 +284,6 @@ function createTodoDetailCard(todo, priorityClass) {
   const dateLabel = document.createElement('strong');
   dateLabel.textContent = 'Due Date';
   const dateText = document.createElement('p');
-  dateText.classList.add(getDueDateStatusClass(todo.dueDate, todo.isComplete));
   dateText.textContent = formatDueDate(todo.dueDate);
   dateBlock.append(dateLabel, dateText);
 

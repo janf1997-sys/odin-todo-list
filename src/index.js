@@ -26,7 +26,6 @@ import {
 const todoForm = document.querySelector('#todo-form');
 const todoDialog = document.querySelector('#todo-dialog');
 const cancelTodoBtn = document.querySelector('#cancel-todo-btn');
-const newToDoBtn = document.querySelector('#new-todo-btn');
 const newProjectBtn = document.querySelector('#new-project-btn');
 const projectList = document.querySelector('#project-list');
 const projectDetail = document.querySelector('#project-detail');
@@ -175,7 +174,6 @@ function handleProjectTitleDblClick(e) {
 todoForm.addEventListener('submit', handleTodoSubmit);
 todoDialog.addEventListener('close', closeTodoModal);
 cancelTodoBtn.addEventListener('click', closeTodoModal);
-newToDoBtn.addEventListener('click', openTodoModal);
 projectForm.addEventListener('submit', handleProjectSubmit);
 projectDialog.addEventListener('close', closeProjectModal);
 cancelProjectBtn.addEventListener('click', closeProjectModal);

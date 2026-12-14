@@ -1,10 +1,10 @@
 :root {
-  --bg-app: #f8fafc;
-  --bg-sidebar: #f1f5f9;
+  --bg-app: #fafaf9;
+  --bg-sidebar: #f4f4f2;
   --bg-surface: #fff;
   --bg-hover: #e2e8f0;
 
-  --border-subtle: #e2e8f0;
+  --border-subtle: #e7e5e4;
   --border-strong: #cbd5e1;
 
   --text-primary: #0f172a;
@@ -12,15 +12,15 @@
   --text-muted: #94a3b8;
   --text-on-accent: #fff;
 
-  --accent-primary: #4f46e5;
-  --accent-hover: #4338ca;
-  --accent-soft: #eef2ff;
+  --accent-primary: #18181b;
+  --accent-hover: #27272a;
+  --accent-soft: #f4f4f5;
 
   --prio-low-bg: #f1f5f9;
   --prio-low-text: #475569;
 
   --prio-med-bg: #fef3c7;
-  --prio-med-text: #92400e;
+  --prio-med-text: #e26416;
 
   --prio-high-bg: #fee2e2;
   --prio-high-text: #991b1b;
