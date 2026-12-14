@@ -6,7 +6,7 @@ Part of [The Odin Project](https://www.theodinproject.com/) (JavaScript Course).
 
 ## 📷 Preview
 
- <!-- ![Project Preview](src/assets/img/template.png) -->
+![Project Preview](src/assets/img/template.png)
 
 | **Live Demo:** [View Live Site](https://janf1997-sys.github.io/odin-todo-list/) |
 
