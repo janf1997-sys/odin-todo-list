@@ -36,7 +36,7 @@ export function addProject(name) {
 
 export function deleteProject(id) {
   if (projects.length <= 1) return;
-  projects = projects.filter(project => project.id !== id);
+  projects = projects.filter((project) => project.id !== id);
 
   if (activeProjectId === id) {
     activeProjectId = projects[0].id;
@@ -50,11 +50,11 @@ export function getProjects() {
 }
 
 export function getActiveProject() {
-  return projects.find(project => project.id === activeProjectId);
+  return projects.find((project) => project.id === activeProjectId);
 }
 
 export function renameProject(id, newName) {
-  const project = projects.find(p => p.id === id);
+  const project = projects.find((p) => p.id === id);
   if (!project || !newName.trim()) return;
 
   project.name = newName.trim();
@@ -62,7 +62,9 @@ export function renameProject(id, newName) {
 }
 
 export function addTodoToProject(data) {
-  const targetProject = projects.find(project => project.id === data.projectId);
+  const targetProject = projects.find(
+    (project) => project.id === data.projectId
+  );
   if (!targetProject) return null;
 
   const newTodo = new ToDo(
@@ -70,7 +72,7 @@ export function addTodoToProject(data) {
     data.description,
     data.dueDate,
     data.priority,
-    data.notes,
+    data.notes
   );
   targetProject.todos.push(newTodo);
   setActiveProject(targetProject.id);
@@ -89,10 +91,10 @@ export function toggleTodoDetails(todoId) {
 }
 
 export function cycleTodoPriority(projectId, todoId) {
-  const project = projects.find(p => p.id === projectId);
+  const project = projects.find((p) => p.id === projectId);
   if (!project) return;
 
-  const todo = project.todos.find(t => t.id === todoId);
+  const todo = project.todos.find((t) => t.id === todoId);
   if (!todo) return;
 
   const order = ['low', 'medium', 'high'];
@@ -104,10 +106,10 @@ export function cycleTodoPriority(projectId, todoId) {
 }
 
 export function deleteTodo(projectId, todoId) {
-  const project = projects.find(p => p.id === projectId);
+  const project = projects.find((p) => p.id === projectId);
   if (!project) return;
 
-  project.todos = project.todos.filter(t => t.id !== todoId);
+  project.todos = project.todos.filter((t) => t.id !== todoId);
 
   if (expandedTodoId === todoId) {
     expandedTodoId = null;
@@ -117,10 +119,10 @@ export function deleteTodo(projectId, todoId) {
 }
 
 export function toggleTodoComplete(projectId, todoId) {
-  const project = projects.find(p => p.id === projectId);
+  const project = projects.find((p) => p.id === projectId);
   if (!project) return;
 
-  const todo = project.todos.find(t => t.id === todoId);
+  const todo = project.todos.find((t) => t.id === todoId);
   if (!todo) return;
 
   todo.isComplete = !todo.isComplete;
