@@ -1,10 +1,7 @@
 import {
   getActiveProject,
   getProjects,
-  deleteTodo,
   getExpandedTodoId,
-  toggleTodoDetails,
-  cycleTodoPriority,
 } from './projectManager.js';
 
 import { format, parseISO, differenceInCalendarDays, isValid } from 'date-fns';

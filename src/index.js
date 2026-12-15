@@ -3,8 +3,6 @@ import './styles/main.css';
 import {
   setActiveProject,
   addProject,
-  getProjects,
-  getActiveProject,
   renameProject,
   deleteProject,
   addTodoToProject,
@@ -15,7 +13,6 @@ import {
 } from './projectManager.js';
 
 import {
-  renderProjectSelect,
   openTodoModal,
   closeTodoModal,
   renderApp,
